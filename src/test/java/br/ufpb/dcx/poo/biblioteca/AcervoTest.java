@@ -163,4 +163,17 @@ class AcervoTest {
     void buscarPorTituloSemResultado() {
         assertEquals(List.of(), biblioteca.acervo().buscarPorTitulo("inexistente"));
     }
+
+    @Test
+    @DisplayName("busca por código com conteúdo igual e referência diferente")
+    void buscarCodigoComReferenciaDiferente() throws BibliotecaException {
+        biblioteca.acervo().cadastrarItem(
+                "J1", "Minecraft", "Mojang", "jogo", 2011);
+
+        String codigo = new String("J1");
+
+        ItemView item = biblioteca.acervo().buscarItem(codigo);
+
+        assertEquals("J1", item.codigo());
+    }
 }
