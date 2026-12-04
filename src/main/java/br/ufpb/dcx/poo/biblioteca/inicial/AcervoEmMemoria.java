@@ -42,7 +42,8 @@ public class AcervoEmMemoria implements AcervoService {
         return selecionarItens(item -> item.tituloContem(trecho));
     }
     @Override public List<ItemView> buscarPorCategoria(String categoria) {
-        throw new UnsupportedOperationException("Entrega 2: implementar buscarPorCategoria");
+        Validacao.texto(categoria, "Categoria");
+        return selecionarItens(item -> item.getCategoria().equalsIgnoreCase(categoria));
     }
     /** Tombo único no acervo; o exemplar nasce disponível. */
     @Override public void adicionarExemplar(String codigoDoItem, String tombo)
@@ -59,6 +60,12 @@ public class AcervoEmMemoria implements AcervoService {
     }
     @Override public void baixarExemplar(String tombo) throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
         throw new UnsupportedOperationException("Entrega 2: implementar baixarExemplar");
+    }
+    Exemplar localizarExemplar(String tombo) throws RecursoNaoEncontradoException {
+        Validacao.texto(tombo, "Tombo");
+        Exemplar exemplar = exemplares.get(tombo);
+        if (exemplar == null) throw new RecursoNaoEncontradoException("Tombo não encontrado: " + tombo);
+        return exemplar;
     }
     List<Item> itens() { return List.copyOf(itens.values()); }
 }

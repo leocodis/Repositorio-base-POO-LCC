@@ -29,9 +29,9 @@ public class UsuariosEmMemoria implements UsuarioService {
         return resultado;
     }
     @Override public void desativarUsuario(String matricula) throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
-        throw new UnsupportedOperationException("Entrega 2: implementar desativarUsuario");
+        localizar(matricula).desativar();
     }
     @Override public void reativarUsuario(String matricula) throws RecursoNaoEncontradoException {
-        throw new UnsupportedOperationException("Entrega 2: implementar reativarUsuario");
+        localizar(matricula).reativar();
     }
 }

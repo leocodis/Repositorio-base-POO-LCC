@@ -18,5 +18,8 @@ public final class Exemplar {
     public String getTombo() { return tombo; }
     public Item getItem() { return item; }
     public StatusExemplar getStatus() { return status; }
+    boolean podeSerEmprestadoPara(Usuario usuario) { return status == StatusExemplar.DISPONIVEL; }
+    void marcarEmprestado() { status = StatusExemplar.EMPRESTADO; }
+    void liberar() { status = StatusExemplar.DISPONIVEL; }
     public ExemplarView paraView() { return new ExemplarView(tombo, item.getCodigo(), status); }
 }
