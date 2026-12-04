@@ -9,6 +9,8 @@ public final class Item {
     private final String codigo, titulo, autoria, categoria;
     private final int ano;
     private final List<Exemplar> exemplares = new ArrayList<>();
+    private final FilaDeReservas reservas = new FilaDeReservas();
+    FilaDeReservas reservas() { return reservas; }
 
     public Item(String codigo, String titulo, String autoria, String categoria, int ano) {
         Validacao.texto(codigo, "Código");

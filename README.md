@@ -16,10 +16,12 @@ O resultado esperado é `BUILD SUCCESS`, sem falhas, erros ou testes ignorados. 
 
 - `src/main/java/br/ufpb/dcx/poo/biblioteca/contrato/`: interfaces, visões, enums e exceções congelados.
 - `Fabrica.java`: cria uma biblioteca nova e independente.
-- `inicial/`: entidades `Item`, `Exemplar` e `Usuario`, serviços em memória, validação compartilhada e fachada `BibliotecaInicial`. Contém também os serviços ainda não implementados das próximas entregas.
+- `inicial/`: entidades `Item`, `Exemplar`, `Usuario`, `Emprestimo` e `Reserva`, fila de reservas por composição, serviços em memória, fachada `BibliotecaInicial` e `PersistenciaBiblioteca`. Relatórios ficam para a Entrega 3.
+- `extensao/`: cálculo de multas por atraso.
+- [Decisões de projeto](docs/decisoes.md): GRASP, Facade, composição e persistência.
 - `src/test/java/`: testes JUnit 5, incluindo regressão e casos-limite.
-- `docs/modelo.puml` e `docs/modelo.png`: modelo do domínio da Entrega 1.
-- `dados/`: dados de exemplo; persistência será implementada na Entrega 2.
+- `docs/modelo.puml` e `docs/modelo.png`: modelo do domínio da Entrega 2.
+- `dados/`: dados de exemplo e arquivo local `biblioteca.dat`.
 - `.github/workflows/`: integração contínua.
 
 ## Justificativa das coleções
@@ -37,11 +39,28 @@ O método `localizar()` comparava códigos de itens com `==`, que verifica ident
 
 ## Nossa extensão autoral
 
-Acervo de jogos físicos, incluindo jogos de videogame e de tabuleiro. A extensão planejada é um serviço separado que calcula multa de R$ 1,00 por dia de atraso, sem alterar as operações do contrato. A implementação e os testes ficam para a Entrega 2.
+Acervo de jogos físicos, incluindo jogos de videogame e de tabuleiro. A extensão autoral `CalculadoraDeMultas`, no pacote `br.ufpb.dcx.poo.biblioteca.extensao`, calcula R$ 1,00 por dia de atraso a partir de uma visão de empréstimo. Não altera o contrato, não bloqueia novos empréstimos e não registra cobranças ou pagamentos.
 
-## Situação da Entrega 1
+Exemplo de uso (com uma instância `biblioteca` e uma matrícula cadastrada):
 
-Cadastro, busca, listagem, adição de exemplares e cadastro de usuários implementados. Empréstimos, reservas, persistência e relatórios ainda não implementados.
+```java
+var calculadora = new br.ufpb.dcx.poo.biblioteca.extensao.CalculadoraDeMultas();
+for (var emprestimo : biblioteca.emprestimos().listarEmprestimosDoUsuario(matricula)) {
+    System.out.println(calculadora.calcular(emprestimo, java.time.LocalDate.of(2026, 12, 4)));
+}
+```
+
+O vencimento não gera multa; a contagem começa no dia seguinte e termina na devolução ou na data de referência, o que ocorrer primeiro. O resultado é `BigDecimal`, em reais. Os testes estão em `MultasEntrega2Test`.
+
+## Persistência
+
+Use `biblioteca.salvar()` e `biblioteca.carregar()` explicitamente. O arquivo binário versionado `biblioteca.dat` fica em `dados/`, relativo ao diretório de execução. É possível mudar o diretório com `System.setProperty("biblioteca.dados", "outra-pasta")`. A fábrica não carrega dados automaticamente. Após carregar, obtenha novamente os serviços pela fachada. Arquivo ausente resulta em estado vazio; arquivo corrompido lança `PersistenciaException` e preserva o estado anterior. O CSV de exemplo não é alterado e os arquivos gerados são ignorados pelo Git.
+
+## Situação da Entrega 2
+
+Implementados cadastro, consultas, baixa de exemplares, ativação e desativação de usuários, empréstimos com prazo de 14 dias e limite de três ativos, devoluções, reservas FIFO, persistência e cálculo de multas. Os relatórios ficam para a Entrega 3. Não há interface gráfica nem concorrência nesta entrega.
+
+Para demonstrar o funcionamento pelos testes, execute `mvn -B test -Dtest=EmprestimosEntrega2Test,ReservasEntrega2Test,PersistenciaEntrega2Test,MultasEntrega2Test`.
 
 ## Uso de IA
 

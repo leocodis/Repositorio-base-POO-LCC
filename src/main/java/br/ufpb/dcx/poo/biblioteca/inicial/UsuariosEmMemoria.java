@@ -7,6 +7,8 @@ import java.util.*;
 /** Serviço de usuários, indexados por matrícula. */
 public class UsuariosEmMemoria implements UsuarioService {
     private final Map<String, Usuario> usuarios = new LinkedHashMap<>();
+    private final AcervoEmMemoria acervo;
+    UsuariosEmMemoria(AcervoEmMemoria acervo) { this.acervo = acervo; }
     /** Valida os dados e recusa matrículas duplicadas. */
     @Override public void cadastrarUsuario(String matricula, String nome) throws RecursoDuplicadoException {
         Usuario usuario = new Usuario(matricula, nome);
@@ -29,9 +31,11 @@ public class UsuariosEmMemoria implements UsuarioService {
         return resultado;
     }
     @Override public void desativarUsuario(String matricula) throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
-        throw new UnsupportedOperationException("Entrega 2: implementar desativarUsuario");
+        Usuario usuario = localizar(matricula);
+        usuario.desativar();
+        for (Item item : acervo.itens()) item.reservas().cancelarDoUsuario(usuario);
     }
     @Override public void reativarUsuario(String matricula) throws RecursoNaoEncontradoException {
-        throw new UnsupportedOperationException("Entrega 2: implementar reativarUsuario");
+        localizar(matricula).reativar();
     }
 }

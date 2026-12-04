@@ -16,5 +16,17 @@ public final class Usuario {
     public String getMatricula() { return matricula; }
     public String getNome() { return nome; }
     public boolean isAtivo() { return ativo; }
-    public UsuarioView paraView() { return new UsuarioView(matricula, nome, ativo, 0); }
+    private final List<Emprestimo> emprestimos = new ArrayList<>();
+    void registrarEmprestimo(Emprestimo emprestimo) { emprestimos.add(emprestimo); }
+    int emprestimosAtivos() {
+        int total = 0;
+        for (Emprestimo emprestimo : emprestimos) if (emprestimo.estaAtivo()) total++;
+        return total;
+    }
+    void desativar() throws OperacaoNaoPermitidaException {
+        if (emprestimosAtivos() > 0) throw new OperacaoNaoPermitidaException("Usuário possui empréstimos ativos.");
+        ativo = false;
+    }
+    void reativar() { ativo = true; }
+    public UsuarioView paraView() { return new UsuarioView(matricula, nome, ativo, emprestimosAtivos()); }
 }

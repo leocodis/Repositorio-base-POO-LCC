@@ -29,6 +29,51 @@ class Usuario {
   - ativo : boolean
   + paraView() : UsuarioView
 }
+class Emprestimo {
+  - id : String
+  - data : LocalDate
+  - prevista : LocalDate
+  - devolucao : LocalDate
+  ~ estaAtivo() : boolean
+  ~ estaAtrasadoEm(referencia : LocalDate) : boolean
+}
+class Reserva {
+  - id : String
+  - data : LocalDate
+  - situacao : Situacao
+  ~ ativa() : boolean
+  ~ aguardando() : boolean
+}
+class FilaDeReservas {
+  - reservas : List<Reserva>
+  ~ destinar(exemplar : Exemplar)
+  ~ cancelar(reserva : Reserva)
+}
+class EmprestimosEmMemoria
+class PersistenciaBiblioteca
+class RelatoriosNaoImplementados
+class CalculadoraDeMultas
+interface Biblioteca
+BibliotecaInicial ..|> Biblioteca
+BibliotecaInicial *-- EmprestimosEmMemoria
+BibliotecaInicial *-- RelatoriosNaoImplementados
+BibliotecaInicial ..> PersistenciaBiblioteca
+PersistenciaBiblioteca ..> AcervoEmMemoria
+PersistenciaBiblioteca ..> UsuariosEmMemoria
+PersistenciaBiblioteca ..> EmprestimosEmMemoria
+EmprestimosEmMemoria --> AcervoEmMemoria
+EmprestimosEmMemoria --> UsuariosEmMemoria
+UsuariosEmMemoria --> AcervoEmMemoria
+EmprestimosEmMemoria "1" --> "0..*" Emprestimo : historico
+Usuario "1" <-- "0..*" Emprestimo
+Exemplar "1" <-- "0..*" Emprestimo
+Item "1" *-- "1" FilaDeReservas
+FilaDeReservas "1" *-- "0..*" Reserva
+Reserva "0..*" --> "1" Item
+Reserva "0..*" --> "1" Usuario
+Reserva "0..1" -- "0..1" Exemplar : separado
+CalculadoraDeMultas ..> EmprestimoView
+class EmprestimoView <<record>>
 BibliotecaInicial *-- AcervoEmMemoria
 BibliotecaInicial *-- UsuariosEmMemoria
 AcervoEmMemoria "1" --> "0..*" Item : itens

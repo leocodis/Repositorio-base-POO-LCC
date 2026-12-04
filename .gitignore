@@ -14,3 +14,7 @@ Thumbs.db
 # Dados gerados em execução
 dados/*.dat
 dados/biblioteca.*
+
+# Dados locais da biblioteca
+dados/*
+!dados/itens-exemplo.csv
