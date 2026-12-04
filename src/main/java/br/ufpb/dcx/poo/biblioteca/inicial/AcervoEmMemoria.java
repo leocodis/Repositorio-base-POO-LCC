@@ -59,7 +59,7 @@ public class AcervoEmMemoria implements AcervoService {
         return localizar(codigoDoItem).listarVisoesDeExemplares();
     }
     @Override public void baixarExemplar(String tombo) throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
-        throw new UnsupportedOperationException("Entrega 2: implementar baixarExemplar");
+        localizarExemplar(tombo).baixar();
     }
     Exemplar localizarExemplar(String tombo) throws RecursoNaoEncontradoException {
         Validacao.texto(tombo, "Tombo");

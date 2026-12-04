@@ -43,7 +43,7 @@ public final class EmprestimosEmMemoria implements EmprestimoService {
         for (Emprestimo emprestimo : historico) {
             if (emprestimo.exemplar() == exemplar && emprestimo.estaAtivo()) {
                 emprestimo.registrarDevolucao(data);
-                exemplar.liberar();
+                exemplar.getItem().reservas().destinar(exemplar);
                 return;
             }
         }
@@ -72,12 +72,31 @@ public final class EmprestimosEmMemoria implements EmprestimoService {
     List<Emprestimo> historico() { return List.copyOf(historico); }
     @Override public String reservar(String codigoDoItem, String matricula, LocalDate data)
             throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
-        throw new UnsupportedOperationException("Reservas: próximo bloco da Entrega 2");
+        Validacao.texto(codigoDoItem, "Código");
+        Validacao.texto(matricula, "Matrícula");
+        Validacao.data(data);
+        Item item = acervo.localizar(codigoDoItem);
+        Usuario usuario = usuarios.localizar(matricula);
+        if (!usuario.isAtivo()) throw new UsuarioInativoException("Usuário inativo.");
+        if (item.exemplaresDisponiveis() > 0 || item.reservas().possuiAtiva(usuario))
+            throw new OperacaoNaoPermitidaException("Reserva não permitida.");
+        Reserva reserva = new Reserva("R-" + UUID.randomUUID(), item, usuario, data);
+        item.reservas().adicionar(reserva);
+        return reserva.id();
     }
     @Override public List<ReservaView> listarReservas(String codigoDoItem) throws RecursoNaoEncontradoException {
-        throw new UnsupportedOperationException("Reservas: próximo bloco da Entrega 2");
+        return acervo.localizar(codigoDoItem).reservas().visoes();
     }
     @Override public void cancelarReserva(String idDaReserva) throws RecursoNaoEncontradoException {
-        throw new UnsupportedOperationException("Reservas: próximo bloco da Entrega 2");
+        Validacao.texto(idDaReserva, "Id");
+        for (Item item : acervo.itens()) {
+            for (Reserva reserva : item.reservas().todas()) {
+                if (reserva.ativa() && reserva.id().equals(idDaReserva)) {
+                    item.reservas().cancelar(reserva);
+                    return;
+                }
+            }
+        }
+        throw new RecursoNaoEncontradoException("Reserva ativa não encontrada: " + idDaReserva);
     }
 }

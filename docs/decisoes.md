@@ -29,3 +29,11 @@
 **Alternativa rejeitada.** Exigir que os clientes instanciem e conectem separadamente os serviços e conheçam o armazenamento interno.
 
 **Consequência.** A interface de entrada mantém baixo acoplamento entre os clientes e as implementações; os serviços são reunidos por instância de biblioteca e a fábrica continua criando instâncias independentes.
+
+## Fila de reservas: composição em vez de herança
+
+**Contexto.** Cada item possui uma fila em ordem de chegada, com reservas que podem ter um exemplar separado. **Decisão.** FilaDeReservas contém uma lista privada e controla as operações de inclusão, cancelamento e destinação. **Alternativa rejeitada.** Herdar de ArrayList exporia operações que poderiam alterar a ordem sem respeitar a regra. **Consequência.** A fila centraliza o comportamento e preserva o histórico sem expor a coleção interna.
+
+## Reservas de usuários desativados
+
+**Contexto.** Um usuário inativo não pode retirar exemplares. **Decisão.** Cancelar suas reservas ativas após a desativação bem-sucedida e redistribuir exemplares separados às próximas reservas aguardando. **Alternativa rejeitada.** Manter reservas de usuários inativos poderia bloquear exemplares indefinidamente. **Consequência.** A fila continua útil e nenhuma reserva é alterada se a desativação for recusada por empréstimos ativos.
