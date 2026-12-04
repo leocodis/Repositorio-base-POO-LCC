@@ -15,9 +15,9 @@ import br.ufpb.dcx.poo.biblioteca.contrato.excecoes.PersistenciaException;
  */
 public class BibliotecaInicial implements Biblioteca {
 
-    private final AcervoEmMemoria acervo = new AcervoEmMemoria();
-    private final UsuariosEmMemoria usuarios = new UsuariosEmMemoria(acervo);
-    private final EmprestimosEmMemoria emprestimos = new EmprestimosEmMemoria(acervo, usuarios);
+    private AcervoEmMemoria acervo = new AcervoEmMemoria();
+    private UsuariosEmMemoria usuarios = new UsuariosEmMemoria(acervo);
+    private EmprestimosEmMemoria emprestimos = new EmprestimosEmMemoria(acervo, usuarios);
     private final RelatoriosNaoImplementados relatorios = new RelatoriosNaoImplementados();
 
     @Override
@@ -34,11 +34,14 @@ public class BibliotecaInicial implements Biblioteca {
 
     @Override
     public void salvar() throws PersistenciaException {
-        throw new UnsupportedOperationException("Entrega 2: implementar salvar");
+        PersistenciaBiblioteca.salvar(acervo, usuarios, emprestimos);
     }
 
     @Override
     public void carregar() throws PersistenciaException {
-        throw new UnsupportedOperationException("Entrega 2: implementar carregar");
+        var estado = PersistenciaBiblioteca.carregar();
+        acervo = estado.acervo();
+        usuarios = estado.usuarios();
+        emprestimos = estado.emprestimos();
     }
 }

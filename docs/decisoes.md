@@ -37,3 +37,13 @@
 ## Reservas de usuários desativados
 
 **Contexto.** Um usuário inativo não pode retirar exemplares. **Decisão.** Cancelar suas reservas ativas após a desativação bem-sucedida e redistribuir exemplares separados às próximas reservas aguardando. **Alternativa rejeitada.** Manter reservas de usuários inativos poderia bloquear exemplares indefinidamente. **Consequência.** A fila continua útil e nenhuma reserva é alterada se a desativação for recusada por empréstimos ativos.
+
+## Persistência separada do domínio
+
+**Contexto.** O estado precisa sobreviver ao encerramento da aplicação, preservando identidades, histórico e vínculos.
+
+**Decisão.** `PersistenciaBiblioteca` usa um arquivo binário versionado (`biblioteca.dat`) com campos explícitos, gravação temporária e reconstrução em serviços independentes. A fachada só substitui os serviços após leitura e validação completas. O diretório é consultado a cada operação pela propriedade `biblioteca.dados`, com padrão `dados`.
+
+**Alternativa rejeitada.** Serializar automaticamente todo o grafo de objetos ou alterar diretamente os serviços em uso durante a leitura.
+
+**Consequência.** O formato é independente da serialização Java e erros de leitura não destroem o estado anterior. Após carregar com sucesso, os clientes devem obter novamente os serviços pela fachada. O formato binário não é destinado à edição manual.

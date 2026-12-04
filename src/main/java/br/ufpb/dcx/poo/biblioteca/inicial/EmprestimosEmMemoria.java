@@ -69,6 +69,10 @@ public final class EmprestimosEmMemoria implements EmprestimoService {
         resultado.sort(Comparator.comparing(EmprestimoView::dataPrevistaDeDevolucao));
         return resultado;
     }
+    void restaurar(Emprestimo emprestimo) {
+        historico.add(emprestimo);
+        emprestimo.usuario().registrarEmprestimo(emprestimo);
+    }
     List<Emprestimo> historico() { return List.copyOf(historico); }
     @Override public String reservar(String codigoDoItem, String matricula, LocalDate data)
             throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
