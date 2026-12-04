@@ -19,8 +19,11 @@
 | 04/12/2026 | ChatGPT | Auditoria do código e dos requisitos, atualização da documentação e elaboração de testes complementares | README, declaração, modelo.puml e AuditoriaEntrega2Test | Executei Maven verify (59 testes), gerei o PNG pelo PlantUML e integrei os PRs #2 e #3 após checks verdes. |
 | 04/12/2026 | ChatGPT | Geração dos testes dos relatórios | RelatoriosEntrega3Test | Executei Maven verify antes da implementação: 79 testes, 5 falhas e 15 erros esperados; registrei o commit f42b684. |
 | 04/12/2026 | ChatGPT | Geração da implementação com Streams | RelatoriosEmMemoria e BibliotecaInicial | Integrei os arquivos e executei Maven verify: 79 testes, sem falhas, erros ou ignorados; commit 0e878bc. |
-| 04/12/2026 | ChatGPT | Geração de demonstração própria e revisão técnica | DemoRelatorios, README, decisões, modelo.puml e declaração | Executei a demonstração no IntelliJ com código de saída 0 e conferi os resultados; commit bb607bd. A conferência das alterações finais ainda está pendente. |
+| 04/12/2026 | ChatGPT | Geração de demonstração própria e revisão técnica | DemoRelatorios, README, decisões, modelo.puml e declaração | Executei a demonstração no IntelliJ com código de saída 0 e conferi os resultados; commit bb607bd. Integrei a documentação final, removi as classes obsoletas, executei Maven verify com 79 testes aprovados e regenerei o diagrama UML utilizando PlantUML.. |
 
 A IA gerou parte substancial do código, dos testes e da documentação. O estudante realizou a integração, as execuções locais, a organização do histórico Git e dos pull requests e a geração dos diagramas com PlantUML. O trabalho foi individual, sem revisão por outro integrante. O estudante permanece responsável por compreender, testar e adaptar o código. A consulta a outro repositório foi informativa; nenhuma implementação dele foi incorporada.
 
-Assinatura e data da conferência final: a preencher pelo estudante.
+
+Assinatura: Leonardo da Costa Alexandria
+
+Data da conferência: 04/12/2026.
