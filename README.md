@@ -16,11 +16,11 @@ O resultado esperado é `BUILD SUCCESS`, sem falhas, erros ou testes ignorados. 
 
 - `src/main/java/br/ufpb/dcx/poo/biblioteca/contrato/`: interfaces, visões, enums e exceções congelados.
 - `Fabrica.java`: cria uma biblioteca nova e independente.
-- `inicial/`: entidades `Item`, `Exemplar`, `Usuario`, `Emprestimo` e `Reserva`, fila de reservas por composição, serviços em memória, fachada `BibliotecaInicial` e `PersistenciaBiblioteca`. Relatórios ficam para a Entrega 3.
+- `inicial/`: entidades `Item`, `Exemplar`, `Usuario`, `Emprestimo` e `Reserva`, fila de reservas por composição, serviços em memória, fachada `BibliotecaInicial` e `PersistenciaBiblioteca`. Relatórios implementados em `RelatoriosEmMemoria`.
 - `extensao/`: cálculo de multas por atraso.
-- [Decisões de projeto](docs/decisoes.md): GRASP, Facade, composição e persistência.
+- [Decisões de projeto](docs/decisoes.md): GRASP, Facade, composição, persistência e Streams.
 - `src/test/java/`: testes JUnit 5, incluindo regressão e casos-limite.
-- `docs/modelo.puml` e `docs/modelo.png`: modelo do domínio da Entrega 2.
+- `docs/modelo.puml` e `docs/modelo.png`: modelo do domínio da Entrega 3.
 - `dados/`: dados de exemplo e arquivo local `biblioteca.dat`.
 - `.github/workflows/`: integração contínua.
 
@@ -56,11 +56,33 @@ O vencimento não gera multa; a contagem começa no dia seguinte e termina na de
 
 Use `biblioteca.salvar()` e `biblioteca.carregar()` explicitamente. O arquivo binário versionado `biblioteca.dat` fica em `dados/`, relativo ao diretório de execução. É possível mudar o diretório com `System.setProperty("biblioteca.dados", "outra-pasta")`. A fábrica não carrega dados automaticamente. Após carregar, obtenha novamente os serviços pela fachada. Arquivo ausente resulta em estado vazio; arquivo corrompido lança `PersistenciaException` e preserva o estado anterior. O CSV de exemplo não é alterado e os arquivos gerados são ignorados pelo Git.
 
-## Situação da Entrega 2
+## Situação final — Entrega 3
 
-Implementados cadastro, consultas, baixa de exemplares, ativação e desativação de usuários, empréstimos com prazo de 14 dias e limite de três ativos, devoluções, reservas FIFO, persistência e cálculo de multas. Os relatórios ficam para a Entrega 3. Não há interface gráfica nem concorrência nesta entrega.
+As operações das Entregas 1 e 2 continuam disponíveis. Os quatro relatórios são consultas sem alterações de estado: empréstimos por categoria, taxa de ocupação, ranking de itens e usuários com atraso.
 
-Para demonstrar o funcionamento pelos testes, execute `mvn -B test -Dtest=EmprestimosEntrega2Test,ReservasEntrega2Test,PersistenciaEntrega2Test,MultasEntrega2Test`.
+## Demonstração dos relatórios
+
+`DemoRelatorios` é uma demonstração própria do acervo de jogos, desenvolvida com apoio de IA sobre nossa implementação. O arquivo oficial mencionado no enunciado não foi localizado no material disponível. Não foi incorporado código de outra equipe.
+
+No IntelliJ, abra `src/main/java/br/ufpb/dcx/poo/biblioteca/DemoRelatorios.java` e execute o método `main`. Alternativamente, com JDK 21 e Maven no PATH, na raiz do projeto:
+
+```bash
+mvn -B compile
+java -cp target/classes br.ufpb.dcx.poo.biblioteca.DemoRelatorios
+```
+
+A demonstração usa uma biblioteca vazia, dados fictícios e datas fixas, sem acessar arquivos persistidos. Exibe três empréstimos de videogame e um de tabuleiro, ocupação de 75%, ranking Hades, Azul e Celeste, e usuário em atraso Bruno.
+
+## Testes da Entrega 3
+
+Os testes dos relatórios foram registrados antes da implementação (`f42b684`). A execução RED apresentou 79 testes, 5 falhas e 15 erros pela ausência dos relatórios; após a implementação (`0e878bc`), os 79 passaram. A classe `RelatoriosEntrega3Test` inclui três métodos parametrizados, fronteiras de vencimento e de limite do ranking, acervo inteiramente baixado, persistência e consultas sem efeitos colaterais.
+
+## Limitações conhecidas
+
+- Não há interface Swing, concorrência ou importação em lote; esta última mantém `UnsupportedOperationException` conforme o escopo da Entrega 3.
+- A persistência é local, em arquivo binário, com operações explícitas e sem suporte a edição simultânea por processos diferentes. Após carregar, obtenha novamente os serviços pela fachada.
+- A extensão calcula multas, mas não registra pagamentos nem bloqueia usuários.
+- O projeto foi desenvolvido individualmente, sem revisão por outro integrante. A aceitação do repositório pessoal e do trabalho individual depende do professor.
 
 ## Uso de IA
 

@@ -1,4 +1,4 @@
-# Decisões de projeto — Entrega 2
+# Decisões de projeto — Entregas 2 e 3
 
 ## GRASP: especialista da informação na consulta de títulos
 
@@ -57,3 +57,53 @@
 **Alternativa rejeitada.** Acoplar a cobrança à devolução ou bloquear usuários com multas.
 
 **Consequência.** O cálculo é determinístico, não altera o estado e pode ser usado com qualquer biblioteca compatível. Não há registro financeiro nem pagamento nesta extensão.
+
+## Entrega 3 — Empréstimos por categoria
+
+**Contexto.** Contabilizar todo o histórico, reunindo categorias independentemente de caixa.
+
+**Decisão.** Usar `map` com `Locale.ROOT` e `groupingBy` com `counting` sobre o histórico.
+
+**Alternativa rejeitada.** Percorrer os empréstimos e atualizar manualmente um mapa de contadores.
+
+**Consequência.** A agregação é declarativa, sem efeitos colaterais; categorias sem empréstimos não aparecem.
+
+## Entrega 3 — Taxa de ocupação
+
+**Contexto.** Contar emprestados em relação aos exemplares em circulação, incluindo reservados e excluindo baixados.
+
+**Decisão.** Usar `flatMap`, `map`, `filter`, `mapToInt` e `average`, representando emprestado por 1 e os demais por 0; usar `orElse(0.0)`.
+
+**Alternativa rejeitada.** Manter dois contadores mutáveis e dividir manualmente.
+
+**Consequência.** A média representa a proporção desejada e o caso sem exemplares em circulação retorna zero.
+
+## Entrega 3 — Ranking dos itens
+
+**Contexto.** Ordenar itens com empréstimos históricos por frequência e título.
+
+**Decisão.** Validar n, agregar com `groupingBy` e `counting`, ordenar as entradas por contagem decrescente e título sem distinguir caixa, limitar com `limit` e converter para visões. Código do item desempata títulos equivalentes.
+
+**Alternativa rejeitada.** Ordenar uma lista manual de contadores ou manter ranking duplicado no estado.
+
+**Consequência.** O resultado é calculado a partir do histórico atual, exclui itens sem empréstimos e retorna visões atuais.
+
+## Entrega 3 — Usuários com atraso
+
+**Contexto.** Consultar usuários com pelo menos um empréstimo ativo vencido, sem duplicatas.
+
+**Decisão.** Validar a data e usar `filter` com `Emprestimo.estaAtrasadoEm`, `map`, `distinct`, `sorted` por matrícula e conversão para visão.
+
+**Alternativa rejeitada.** Duplicar a regra de atraso no relatório ou preencher uma lista externa em `forEach`.
+
+**Consequência.** A regra de atraso permanece na entidade, os usuários aparecem uma vez e o relatório não altera o domínio.
+
+## Consolidação e revisão
+
+**Contexto.** Os serviços reais substituíram os stubs das entregas anteriores. A documentação precisava acompanhar o código.
+
+**Decisão.** Remover as duas implementações obsoletas sem referências no código Java, atualizar a fachada no UML e documentar as limitações. A demonstração própria usa somente o contrato e dados fictícios.
+
+**Alternativa rejeitada.** Manter classes inativas que confundem a leitura ou copiar uma demonstração de outra equipe.
+
+**Consequência.** Menos código morto e documentação coerente com a versão final. As devolutivas individuais do professor não foram disponibilizadas para esta revisão; a inspeção não equivale a uma confirmação de correção de todos os apontamentos específicos.

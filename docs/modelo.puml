@@ -51,12 +51,22 @@ class FilaDeReservas {
 }
 class EmprestimosEmMemoria
 class PersistenciaBiblioteca
-class RelatoriosNaoImplementados
+class RelatoriosEmMemoria {
+  + emprestimosPorCategoria() : Map<String, Long>
+  + taxaDeOcupacaoDoAcervo() : double
+  + itensMaisEmprestados(n : int) : List<ItemView>
+  + usuariosComAtraso(data : LocalDate) : List<UsuarioView>
+}
+interface RelatorioService
 class CalculadoraDeMultas
 interface Biblioteca
 BibliotecaInicial ..|> Biblioteca
 BibliotecaInicial *-- EmprestimosEmMemoria
-BibliotecaInicial *-- RelatoriosNaoImplementados
+BibliotecaInicial *-- RelatoriosEmMemoria
+RelatoriosEmMemoria ..|> RelatorioService
+RelatoriosEmMemoria --> AcervoEmMemoria
+RelatoriosEmMemoria --> EmprestimosEmMemoria
+Usuario "1" --> "0..*" Emprestimo : emprestimos
 BibliotecaInicial ..> PersistenciaBiblioteca
 PersistenciaBiblioteca ..> AcervoEmMemoria
 PersistenciaBiblioteca ..> UsuariosEmMemoria
