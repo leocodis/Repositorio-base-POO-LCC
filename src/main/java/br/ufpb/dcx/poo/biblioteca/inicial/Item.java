@@ -36,6 +36,15 @@ public final class Item {
             if (e.getStatus() == StatusExemplar.DISPONIVEL) total++;
         return total;
     }
+    boolean tituloContem(String trecho) {
+        return titulo.toLowerCase(Locale.ROOT).contains(trecho.toLowerCase(Locale.ROOT));
+    }
+    List<ExemplarView> listarVisoesDeExemplares() {
+        List<ExemplarView> resultado = new ArrayList<>();
+        for (Exemplar exemplar : exemplares) resultado.add(exemplar.paraView());
+        resultado.sort(Comparator.comparing(ExemplarView::tombo));
+        return resultado;
+    }
     public ItemView paraView() {
         return new ItemView(codigo, titulo, autoria, categoria, ano,
                 exemplares.size(), exemplaresDisponiveis());

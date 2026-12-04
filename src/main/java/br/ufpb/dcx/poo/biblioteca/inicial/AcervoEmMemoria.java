@@ -3,6 +3,7 @@ package br.ufpb.dcx.poo.biblioteca.inicial;
 import br.ufpb.dcx.poo.biblioteca.contrato.*;
 import br.ufpb.dcx.poo.biblioteca.contrato.excecoes.*;
 import java.util.*;
+import java.util.function.Predicate;
 
 /** Serviço de acervo com índices por código e por tombo global. */
 public class AcervoEmMemoria implements AcervoService {
@@ -26,17 +27,19 @@ public class AcervoEmMemoria implements AcervoService {
         return localizar(codigo).paraView();
     }
     @Override public List<ItemView> listarItens() {
+        return selecionarItens(item -> true);
+    }
+    private List<ItemView> selecionarItens(Predicate<Item> criterio) {
         List<ItemView> resultado = new ArrayList<>();
-        for (Item item : itens.values()) resultado.add(item.paraView());
+        for (Item item : itens.values()) {
+            if (criterio.test(item)) resultado.add(item.paraView());
+        }
         resultado.sort(Comparator.comparing(ItemView::titulo, String.CASE_INSENSITIVE_ORDER));
         return resultado;
     }
     @Override public List<ItemView> buscarPorTitulo(String trecho) {
         Validacao.texto(trecho, "Trecho");
-        List<ItemView> resultado = new ArrayList<>();
-        for (ItemView item : listarItens())
-            if (item.titulo().toLowerCase(Locale.ROOT).contains(trecho.toLowerCase(Locale.ROOT))) resultado.add(item);
-        return resultado;
+        return selecionarItens(item -> item.tituloContem(trecho));
     }
     @Override public List<ItemView> buscarPorCategoria(String categoria) {
         throw new UnsupportedOperationException("Entrega 2: implementar buscarPorCategoria");
@@ -52,10 +55,7 @@ public class AcervoEmMemoria implements AcervoService {
         exemplares.put(tombo, exemplar);
     }
     @Override public List<ExemplarView> listarExemplares(String codigoDoItem) throws RecursoNaoEncontradoException {
-        List<ExemplarView> resultado = new ArrayList<>();
-        for (Exemplar e : localizar(codigoDoItem).getExemplares()) resultado.add(e.paraView());
-        resultado.sort(Comparator.comparing(ExemplarView::tombo));
-        return resultado;
+        return localizar(codigoDoItem).listarVisoesDeExemplares();
     }
     @Override public void baixarExemplar(String tombo) throws RecursoNaoEncontradoException, OperacaoNaoPermitidaException {
         throw new UnsupportedOperationException("Entrega 2: implementar baixarExemplar");
