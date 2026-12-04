@@ -47,3 +47,13 @@
 **Alternativa rejeitada.** Serializar automaticamente todo o grafo de objetos ou alterar diretamente os serviços em uso durante a leitura.
 
 **Consequência.** O formato é independente da serialização Java e erros de leitura não destroem o estado anterior. Após carregar com sucesso, os clientes devem obter novamente os serviços pela fachada. O formato binário não é destinado à edição manual.
+
+## Extensão autoral: cálculo de multas
+
+**Contexto.** A extensão proposta calcula R$ 1,00 por dia de atraso sem modificar as regras contratuais.
+
+**Decisão.** Usar uma calculadora independente que recebe `EmprestimoView` e data explícita e retorna `BigDecimal`. Contar somente dias posteriores ao vencimento, limitados pela devolução ou referência.
+
+**Alternativa rejeitada.** Acoplar a cobrança à devolução ou bloquear usuários com multas.
+
+**Consequência.** O cálculo é determinístico, não altera o estado e pode ser usado com qualquer biblioteca compatível. Não há registro financeiro nem pagamento nesta extensão.

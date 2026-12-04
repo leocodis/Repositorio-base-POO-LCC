@@ -37,7 +37,18 @@ O método `localizar()` comparava códigos de itens com `==`, que verifica ident
 
 ## Nossa extensão autoral
 
-Acervo de jogos físicos, incluindo jogos de videogame e de tabuleiro. A extensão planejada é um serviço separado que calcula multa de R$ 1,00 por dia de atraso, sem alterar as operações do contrato. A implementação e os testes ficam para a Entrega 2.
+Acervo de jogos físicos, incluindo jogos de videogame e de tabuleiro. A extensão autoral `CalculadoraDeMultas`, no pacote `br.ufpb.dcx.poo.biblioteca.extensao`, calcula R$ 1,00 por dia de atraso a partir de uma visão de empréstimo. Não altera o contrato, não bloqueia novos empréstimos e não registra cobranças ou pagamentos.
+
+Exemplo de uso (com uma instância `biblioteca` e uma matrícula cadastrada):
+
+```java
+var calculadora = new br.ufpb.dcx.poo.biblioteca.extensao.CalculadoraDeMultas();
+for (var emprestimo : biblioteca.emprestimos().listarEmprestimosDoUsuario(matricula)) {
+    System.out.println(calculadora.calcular(emprestimo, java.time.LocalDate.of(2026, 12, 4)));
+}
+```
+
+O vencimento não gera multa; a contagem começa no dia seguinte e termina na devolução ou na data de referência, o que ocorrer primeiro. O resultado é `BigDecimal`, em reais. Os testes estão em `MultasEntrega2Test`.
 
 ## Situação da Entrega 1
 
