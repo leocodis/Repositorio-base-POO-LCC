@@ -1,30 +1,22 @@
 package br.ufpb.dcx.poo.biblioteca.inicial;
 
-import br.ufpb.dcx.poo.biblioteca.contrato.StatusExemplar;
+import br.ufpb.dcx.poo.biblioteca.contrato.*;
+import br.ufpb.dcx.poo.biblioteca.contrato.excecoes.*;
+import java.util.*;
 
-/**
- * A cópia física de um item. O que se empresta é o exemplar, não o item.
- *
- * <p>Ponto de partida, como {@link Item}.</p>
- */
-public class Exemplar {
-
-    private String tombo;
-    private Item item;
-    private StatusExemplar status;
+/** Cópia física de um item, identificada por um tombo imutável. */
+public final class Exemplar {
+    private final String tombo;
+    private final Item item;
+    private StatusExemplar status = StatusExemplar.DISPONIVEL;
 
     public Exemplar(String tombo, Item item) {
-        this.tombo = tombo;
-        this.item = item;
-        this.status = StatusExemplar.DISPONIVEL;
+        Validacao.texto(tombo, "Tombo");
+        if (item == null) throw new DadosInvalidosException("Item obrigatório.");
+        this.tombo = tombo; this.item = item;
     }
-
     public String getTombo() { return tombo; }
-    public void setTombo(String tombo) { this.tombo = tombo; }
-
     public Item getItem() { return item; }
-    public void setItem(Item item) { this.item = item; }
-
     public StatusExemplar getStatus() { return status; }
-    public void setStatus(StatusExemplar status) { this.status = status; }
+    public ExemplarView paraView() { return new ExemplarView(tombo, item.getCodigo(), status); }
 }

@@ -1,47 +1,43 @@
 package br.ufpb.dcx.poo.biblioteca.inicial;
 
-import java.util.ArrayList;
-import java.util.List;
+import br.ufpb.dcx.poo.biblioteca.contrato.*;
+import br.ufpb.dcx.poo.biblioteca.contrato.excecoes.*;
+import java.util.*;
 
-/**
- * Um item do acervo: um livro, um filme, um jogo, um instrumento.
- *
- * <p>Esta classe é ponto de partida, não modelo a seguir. Ela existe para que o
- * projeto compile e execute desde o primeiro dia. Ao longo do semestre você vai
- * decidir se ela permanece assim, se ganha invariantes, se vira uma hierarquia,
- * se delega responsabilidades ou se desaparece.</p>
- */
-public class Item {
-
-    private String codigo;
-    private String titulo;
-    private String autoria;
-    private String categoria;
-    private int ano;
+/** Item com identidade imutável e controle dos próprios exemplares. */
+public final class Item {
+    private final String codigo, titulo, autoria, categoria;
+    private final int ano;
     private final List<Exemplar> exemplares = new ArrayList<>();
 
     public Item(String codigo, String titulo, String autoria, String categoria, int ano) {
-        this.codigo = codigo;
-        this.titulo = titulo;
-        this.autoria = autoria;
-        this.categoria = categoria;
-        this.ano = ano;
+        Validacao.texto(codigo, "Código");
+        Validacao.texto(titulo, "Título");
+        Validacao.texto(autoria, "Autoria");
+        Validacao.texto(categoria, "Categoria");
+        if (ano <= 0) throw new DadosInvalidosException("Ano inválido.");
+        this.codigo = codigo; this.titulo = titulo; this.autoria = autoria;
+        this.categoria = categoria; this.ano = ano;
     }
-
     public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
-
     public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
-
     public String getAutoria() { return autoria; }
-    public void setAutoria(String autoria) { this.autoria = autoria; }
-
     public String getCategoria() { return categoria; }
-    public void setCategoria(String categoria) { this.categoria = categoria; }
-
     public int getAno() { return ano; }
-    public void setAno(int ano) { this.ano = ano; }
-
-    public List<Exemplar> getExemplares() { return exemplares; }
+    public List<Exemplar> getExemplares() { return List.copyOf(exemplares); }
+    void adicionarExemplar(Exemplar exemplar) {
+        if (exemplar == null || exemplar.getItem() != this)
+            throw new DadosInvalidosException("Exemplar não pertence ao item.");
+        exemplares.add(exemplar);
+    }
+    public int exemplaresDisponiveis() {
+        int total = 0;
+        for (Exemplar e : exemplares)
+            if (e.getStatus() == StatusExemplar.DISPONIVEL) total++;
+        return total;
+    }
+    public ItemView paraView() {
+        return new ItemView(codigo, titulo, autoria, categoria, ano,
+                exemplares.size(), exemplaresDisponiveis());
+    }
 }
