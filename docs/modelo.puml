@@ -1,32 +1,38 @@
 @startuml
-' Modelo de domínio do sistema: Entrega 1.
-'
-' Este arquivo é o ponto de partida. Substitua pelo modelo da sua equipe.
-' O diagrama precisa corresponder ao código entregue.
-'
-' Para gerar a imagem: instale o plugin PlantUML no IntelliJ, ou use
-'   plantuml docs/modelo.puml
-' e versione a imagem gerada ao lado deste arquivo.
-
 skinparam classAttributeIconSize 0
 hide empty members
-
+class BibliotecaInicial
+class AcervoEmMemoria {
+  - itens : Map<String, Item>
+  - exemplares : Map<String, Exemplar>
+}
+class UsuariosEmMemoria {
+  - usuarios : Map<String, Usuario>
+}
 class Item {
-  - codigo : String
-  - titulo : String
+  - codigo : String {readOnly}
+  - titulo : String {readOnly}
+  - autoria : String {readOnly}
+  - categoria : String {readOnly}
+  - ano : int {readOnly}
+  + exemplaresDisponiveis() : int
+  + paraView() : ItemView
 }
-
 class Exemplar {
-  - tombo : String
+  - tombo : String {readOnly}
+  - status : StatusExemplar
+  + paraView() : ExemplarView
 }
-
+class Usuario {
+  - matricula : String {readOnly}
+  - nome : String {readOnly}
+  - ativo : boolean
+  + paraView() : UsuarioView
+}
+BibliotecaInicial *-- AcervoEmMemoria
+BibliotecaInicial *-- UsuariosEmMemoria
+AcervoEmMemoria "1" --> "0..*" Item : itens
+AcervoEmMemoria "1" --> "0..*" Exemplar : índice global
+UsuariosEmMemoria "1" --> "0..*" Usuario : usuarios
 Item "1" *-- "0..*" Exemplar : possui
-
-note bottom of Item
-  Ponto de partida, não modelo pronto.
-  Decidam: quais entidades existem,
-  quem guarda o quê, quais invariantes
-  cada objeto protege.
-end note
-
 @enduml
