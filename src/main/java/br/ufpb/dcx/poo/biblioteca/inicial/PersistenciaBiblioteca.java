@@ -56,8 +56,13 @@ final class PersistenciaBiblioteca {
             }
             try { Files.move(temporario, destino, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); }
             catch (AtomicMoveNotSupportedException ex) { Files.move(temporario, destino, StandardCopyOption.REPLACE_EXISTING); }
-        } catch (IOException | RuntimeException ex) { throw falha(ex); }
-        finally { if (temporario != null) try { Files.deleteIfExists(temporario); } catch (IOException ignored) { } }
+        } catch (IOException | RuntimeException ex) {
+            if (temporario != null) {
+                try { Files.deleteIfExists(temporario); }
+                catch (IOException limpeza) { ex.addSuppressed(limpeza); }
+            }
+            throw falha(ex);
+        }
     }
     static Estado carregar() throws PersistenciaException {
         Estado estado = Estado.vazio();

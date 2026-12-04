@@ -16,10 +16,12 @@ O resultado esperado é `BUILD SUCCESS`, sem falhas, erros ou testes ignorados. 
 
 - `src/main/java/br/ufpb/dcx/poo/biblioteca/contrato/`: interfaces, visões, enums e exceções congelados.
 - `Fabrica.java`: cria uma biblioteca nova e independente.
-- `inicial/`: entidades `Item`, `Exemplar` e `Usuario`, serviços em memória, validação compartilhada e fachada `BibliotecaInicial`. Contém também os serviços ainda não implementados das próximas entregas.
+- `inicial/`: entidades `Item`, `Exemplar`, `Usuario`, `Emprestimo` e `Reserva`, fila de reservas por composição, serviços em memória, fachada `BibliotecaInicial` e `PersistenciaBiblioteca`. Relatórios ficam para a Entrega 3.
+- `extensao/`: cálculo de multas por atraso.
+- [Decisões de projeto](docs/decisoes.md): GRASP, Facade, composição e persistência.
 - `src/test/java/`: testes JUnit 5, incluindo regressão e casos-limite.
-- `docs/modelo.puml` e `docs/modelo.png`: modelo do domínio da Entrega 1.
-- `dados/`: dados de exemplo; persistência será implementada na Entrega 2.
+- `docs/modelo.puml` e `docs/modelo.png`: modelo do domínio da Entrega 2.
+- `dados/`: dados de exemplo e arquivo local `biblioteca.dat`.
 - `.github/workflows/`: integração contínua.
 
 ## Justificativa das coleções
@@ -50,9 +52,15 @@ for (var emprestimo : biblioteca.emprestimos().listarEmprestimosDoUsuario(matric
 
 O vencimento não gera multa; a contagem começa no dia seguinte e termina na devolução ou na data de referência, o que ocorrer primeiro. O resultado é `BigDecimal`, em reais. Os testes estão em `MultasEntrega2Test`.
 
-## Situação da Entrega 1
+## Persistência
 
-Cadastro, busca, listagem, adição de exemplares e cadastro de usuários implementados. Empréstimos, reservas, persistência e relatórios ainda não implementados.
+Use `biblioteca.salvar()` e `biblioteca.carregar()` explicitamente. O arquivo binário versionado `biblioteca.dat` fica em `dados/`, relativo ao diretório de execução. É possível mudar o diretório com `System.setProperty("biblioteca.dados", "outra-pasta")`. A fábrica não carrega dados automaticamente. Após carregar, obtenha novamente os serviços pela fachada. Arquivo ausente resulta em estado vazio; arquivo corrompido lança `PersistenciaException` e preserva o estado anterior. O CSV de exemplo não é alterado e os arquivos gerados são ignorados pelo Git.
+
+## Situação da Entrega 2
+
+Implementados cadastro, consultas, baixa de exemplares, ativação e desativação de usuários, empréstimos com prazo de 14 dias e limite de três ativos, devoluções, reservas FIFO, persistência e cálculo de multas. Os relatórios ficam para a Entrega 3. Não há interface gráfica nem concorrência nesta entrega.
+
+Para demonstrar o funcionamento pelos testes, execute `mvn -B test -Dtest=EmprestimosEntrega2Test,ReservasEntrega2Test,PersistenciaEntrega2Test,MultasEntrega2Test`.
 
 ## Uso de IA
 
